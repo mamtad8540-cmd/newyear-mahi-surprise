@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 2026</title>
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(120deg,#0f2027,#203a43,#2c5364);
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.container{
+    text-align:center;
+    z-index:2;
+}
+
+h1{
+    font-size:3rem;
+    animation:glow 2s infinite alternate;
+}
+
+p{
+    font-size:1.4rem;
+    margin-top:15px;
+    opacity:0;
+    animation:fadeIn 2s forwards;
+    animation-delay:3s;
+}
+
+.name{
+    font-size:2rem;
+    color:#ffb6c1;
+    margin-top:20px;
+    opacity:0;
+    animation:fadeIn 2s forwards;
+    animation-delay:5s;
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 10px #ff5f6d;}
+    to{text-shadow:0 0 25px #ffc371;}
+}
+
+@keyframes fadeIn{
+    to{opacity:1;}
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);opacity:1;}
+    to{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>✨ Happy New Year 2026 ✨</h1>
+    <p>
+        Naya saal sirf calendar nahi badalta,<br>
+        ye nayi umeedein bhi laata hai 💫
+    </p>
+    <div class="name">
+        Tum meri 2026 ki sabse khoobsurat shuruaat ho ❤️
+    </div>
+</div>
+
+<script>
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*20)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
